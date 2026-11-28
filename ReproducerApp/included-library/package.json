@@ -1,0 +1,11 @@
+{
+  "name": "included-library",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "codegenConfig": {
+    "name": "IncludedLibrarySpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "includesGeneratedCode": true
+  }
+}

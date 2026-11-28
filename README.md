@@ -1,5 +1,21 @@
 # react-native-codegen-included-generated-code
 
+`ReproducerApp/included-library` is a library whose `codegenConfig` sets `includesGeneratedCode: true` and whose
+`jsSrcsDir`, `src`, holds only `index.ts`: no file named `Native…` or `…NativeComponent`. `repro.sh` makes a new app
+whose dependencies are `react-native@nightly` and that library, and runs the app's iOS codegen with the output path
+`pod install` passes:
+`node node_modules/react-native/scripts/generate-codegen-artifacts.js -p . -t ios -o ios`.
+
+```sh
+docker run --rm -v "$PWD:/repro:ro" node:24 bash /repro/repro.sh
+```
+
+`bash repro.sh` runs it with the Node and npm on `PATH`, and `bash /repro/repro.sh 0.88.1` on a release instead of
+`react-native@nightly`. It exits 1 while the app's codegen reads the library's `jsSrcsDir`, 0 once it leaves it
+unread, and 2 when a step fails.
+
+# react-native-codegen-included-generated-code
+
 ![Build](https://github.com/YevheniiKotyrlo/react-native-codegen-included-generated-code/workflows/Pre%20Merge%20Checks/badge.svg)
 
 This is your new React Native Reproducer project.
